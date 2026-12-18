@@ -5,9 +5,9 @@
   align-items: center;
   justify-content: center;
   gap: 4rem;
-  padding: 3rem 2rem 4rem 2rem; /* Reduced top padding */
+  padding: 2rem 2rem 1.5rem 2rem;
   background: var(--hero-gradient);
-  min-height: 75vh; /* Reduced to show next section */
+  min-height: 0;
 }
 
 .personal-image img {
