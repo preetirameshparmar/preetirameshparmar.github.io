@@ -209,3 +209,13 @@
     font-size: 0.9rem;
   }
 }
+
+/* Desktop: right side cards sit against the center line, same as left side */
+@media (min-width: 769px) {
+  .experience-container .timeline-item:nth-child(odd) {
+    padding-right: 0;
+  }
+  .experience-container .timeline-item:nth-child(even) {
+    padding-left: 0;
+  }
+}
