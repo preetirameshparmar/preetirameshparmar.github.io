@@ -7,6 +7,24 @@ const Projects = ({ data }) => {
   const [modalContent, setModalContent] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const getCategory = (project) => {
+    const name = project.name || '';
+    if (/instagram|tiktok|huskoka|social/i.test(name)) return 'social';
+    if (/email/i.test(name)) return 'email';
+    if (/blog|seo/i.test(name)) return 'seo';
+    if (/ads|roas/i.test(name)) return 'paid';
+    return 'other';
+  };
+
+  const filters = [
+    { key: 'all', label: 'All' },
+    { key: 'social', label: 'Social' },
+    { key: 'paid', label: 'Paid Ads' },
+    { key: 'seo', label: 'SEO' },
+    { key: 'email', label: 'Email' }
+  ];
 
   useEffect(() => {
     if (data?.items) {
@@ -188,8 +206,20 @@ const Projects = ({ data }) => {
   return (
     <div className="projects-container">
       <h2>Projects</h2>
+      <div className="project-filters">
+        {filters.map(f => (
+          <button
+            key={f.key}
+            type="button"
+            className={`project-filter${activeFilter === f.key ? ' active' : ''}`}
+            onClick={() => setActiveFilter(f.key)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
       <div className="projects-grid">
-        {projects.map((project, index) => (
+        {projects.map((project, index) => ({ project, index })).filter(({ project }) => activeFilter === 'all' || getCategory(project) === activeFilter).map(({ project, index }) => (
           <div className="project-card" key={index}>
             <h3 className="project-name">{project.name}</h3>
             <p className="project-description">{project.description}</p>
