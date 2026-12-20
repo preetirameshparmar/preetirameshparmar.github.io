@@ -58,7 +58,7 @@ const Personal = ({ data }) => {
   return (
     <div className="personal-container">
       <div className="personal-image">
-        <img src="/profile.png" alt="Profile" />
+        <img src="/profile.jpg" alt="Preeti Parmar" width="300" height="300" />
       </div>
       <div className="personal-content">
         <h1 className="personal-name">I am {personalInfo.name}</h1>
